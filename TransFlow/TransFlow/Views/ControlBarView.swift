@@ -233,7 +233,7 @@ struct ControlBarView: View {
 
             Button {
                 Task {
-                    await viewModel.refreshAvailableApps()
+                    await viewModel.refreshAvailableApps(promptIfNeeded: true)
                 }
             } label: {
                 Label("control.refresh_apps", systemImage: "arrow.clockwise")
