@@ -279,8 +279,8 @@ final class TransFlowViewModel {
 
     // MARK: - App Audio
 
-    func refreshAvailableApps() async {
-        availableApps = await AppAudioCaptureService.availableApps()
+    func refreshAvailableApps(promptIfNeeded: Bool = false) async {
+        availableApps = await AppAudioCaptureService.availableApps(promptIfNeeded: promptIfNeeded)
     }
 
     // MARK: - Listening

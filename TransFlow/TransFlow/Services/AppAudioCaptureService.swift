@@ -12,7 +12,11 @@ final class AppAudioCaptureService: NSObject, Sendable {
 
     /// Fetch available GUI applications that can be captured.
     @MainActor
-    static func availableApps() async -> [AppAudioTarget] {
+    static func availableApps(promptIfNeeded: Bool = false) async -> [AppAudioTarget] {
+        // Preflight avoids triggering the system permission UI on launch.
+        if !CGPreflightScreenCaptureAccess() {
+            guard promptIfNeeded, CGRequestScreenCaptureAccess() else { return [] }
+        }
         do {
             let content = try await SCShareableContent.excludingDesktopWindows(
                 false, onScreenWindowsOnly: false
